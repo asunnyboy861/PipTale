@@ -1,0 +1,12 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+.env
+keytext*.md
+COMPETITOR_REPORT.md
+app_audit*.md
+GLMProxySecret.txt
+*.tmp
+*.log
