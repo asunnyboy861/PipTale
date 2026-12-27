@@ -12,7 +12,7 @@
 - Support: ✅ Active — https://asunnyboy861.github.io/PipTale/support.html
 - Privacy Policy: ✅ Active — https://asunnyboy861.github.io/PipTale/privacy.html
 - Terms of Use: ✅ Active — https://asunnyboy861.github.io/PipTale/terms.html
-- APP_STORE_ID: placeholder (update once the App Store record exists; landing page download button currently points to a placeholder id)
+- APP_STORE_ID: 6852752716 — Download: https://apps.apple.com/us/app/id6852752716?mt=8 (landing page download button updated)
 
 ## Repository Structure
 ```
