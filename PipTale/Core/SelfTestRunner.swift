@@ -97,6 +97,23 @@ enum SelfTestRunner {
                 let size = try? await track.load(.naturalSize)
                 report["outputSize"] = [Int(size?.width ?? 0), Int(size?.height ?? 0)]
             }
+
+            let studio = StudioViewModel(projectID: project.id)
+            await studio.export(preset: .compact720, includeAILabel: true, appState: appState)
+            report["exportVariant"] = studio.exportedVariant?.id ?? ""
+            report["exportError"] = studio.errorMessage ?? ""
+            report["exportQuotaMessage"] = studio.quotaMessage ?? ""
+            if let variant = studio.exportedVariant {
+                let exportedURL = AppPaths.exportsDirectory(project.id).appendingPathComponent(variant.outputFile)
+                report["exportFileExists"] = FileManager.default.fileExists(atPath: exportedURL.path)
+                let exportAsset = AVURLAsset(url: exportedURL)
+                report["exportDuration"] = (try? await exportAsset.load(.duration).seconds) ?? 0
+                report["exportAudioTracks"] = (try? await exportAsset.loadTracks(withMediaType: .audio).count) ?? 0
+                report["exportVideoTracks"] = (try? await exportAsset.loadTracks(withMediaType: .video).count) ?? 0
+            }
+            report["projectExports"] = appState.project(id: project.id)?.exports.count ?? 0
+            report["exportsToday"] = UsageTracker.shared.exportsToday
+
             report["totalSeconds"] = Date().timeIntervalSince(start)
             report["ok"] = true
         } catch {

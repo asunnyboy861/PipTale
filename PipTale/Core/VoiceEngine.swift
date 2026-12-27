@@ -28,9 +28,55 @@ final class VoiceEngine {
             synth.stopSpeaking(at: .immediate)
         }
         let utterance = AVSpeechUtterance(string: trimmed)
-        utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+        utterance.voice = AVSpeechSynthesisVoice(language: Self.voiceLanguage(for: trimmed))
+            ?? AVSpeechSynthesisVoice(language: "en-US")
         utterance.rate = Float(clampRate(rate))
         synth.speak(utterance)
+    }
+
+    static func isCJK(_ text: String) -> Bool {
+        for scalar in text.unicodeScalars {
+            let value = scalar.value
+            if (0x3040...0x30FF).contains(value) || (0xAC00...0xD7AF).contains(value) || (0x4E00...0x9FFF).contains(value) {
+                return true
+            }
+        }
+        return false
+    }
+
+    static func voiceLanguage(for text: String) -> String {
+        for scalar in text.unicodeScalars {
+            let value = scalar.value
+            if (0x3040...0x30FF).contains(value) { return "ja-JP" }
+            if (0xAC00...0xD7AF).contains(value) { return "ko-KR" }
+            if (0x4E00...0x9FFF).contains(value) { return "zh-CN" }
+        }
+        return "en-US"
+    }
+
+    static func tokens(for text: String) -> [String] {
+        guard isCJK(text) else {
+            return text.split(separator: " ").map(String.init)
+        }
+        let breakers: Set<Character> = ["。", "，", "、", "！", "？", "；", "：", " ", "…", ".", ",", "!", "?"]
+        var out: [String] = []
+        var current = ""
+        for character in text {
+            if breakers.contains(character) {
+                if !current.isEmpty {
+                    out.append(current)
+                    current = ""
+                }
+                continue
+            }
+            current.append(character)
+            if current.count >= 6 {
+                out.append(current)
+                current = ""
+            }
+        }
+        if !current.isEmpty { out.append(current) }
+        return out
     }
 
     func stopPreview() {
@@ -59,7 +105,7 @@ final class VoiceEngine {
     }
 
     private func cacheKey(text: String, rate: Double) -> String {
-        var hash: UInt64 = 1469598103934665603
+        var hash: UInt64 = 14695981039346656037
         for scalar in text.unicodeScalars {
             hash ^= UInt64(scalar.value)
             hash = hash &* 1099511628211
@@ -104,9 +150,10 @@ final class VoiceEngine {
     }
 
     static func estimateWordTimings(text: String, duration: Double) -> [WordTiming] {
-        let words = text.split(separator: " ").map(String.init)
+        let words = tokens(for: text)
         guard !words.isEmpty else { return [] }
-        let weights = words.map { Double($0.count) + 1.0 }
+        let cjk = isCJK(text)
+        let weights = words.map { cjk ? Double($0.count) * 3.0 + 0.5 : Double($0.count) + 1.0 }
         let total = max(weights.reduce(0, +), 1)
         var t = 0.0
         var out: [WordTiming] = []
@@ -119,6 +166,9 @@ final class VoiceEngine {
     }
 
     static func estimatedDuration(text: String) -> Double {
+        if isCJK(text) {
+            return max(0.9, Double(text.count) * 0.24 + 0.35)
+        }
         let count = text.split(separator: " ").count
         return max(0.75, Double(max(count, 1)) * 0.36 + 0.35)
     }
@@ -157,7 +207,8 @@ final class VoiceEngine {
         await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
             state.continuation = cont
             let utterance = AVSpeechUtterance(string: text)
-            utterance.voice = AVSpeechSynthesisVoice(language: "en-US")
+            utterance.voice = AVSpeechSynthesisVoice(language: Self.voiceLanguage(for: text))
+                ?? AVSpeechSynthesisVoice(language: "en-US")
             utterance.rate = Float(clampRate(rate))
             let synth = AVSpeechSynthesizer()
             state.synthesizer = synth

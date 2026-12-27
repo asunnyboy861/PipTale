@@ -98,10 +98,10 @@ final class AppState: ObservableObject {
                 isSample: true,
                 recording: recording,
                 appName: "Habitly",
-                oneLine: String(localized: "Build habits that stick."),
+                oneLine: "Build habits that stick.",
                 facts: [
-                    String(localized: "Track three daily habits on one screen."),
-                    String(localized: "See your weekly progress in one tap.")
+                    "Track three daily habits on one screen.",
+                    "See your weekly progress in one tap."
                 ],
                 scriptProvider: "template"
             )
