@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PipTale — Content Policy &amp; AI Safety</title>
+<style>
+:root { --ink:#0B0F14; --paper:#F6F7F9; --teal:#14C8B8; --text2:#5B6472; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--paper); color:var(--ink); line-height:1.6; }
+header { background:var(--ink); color:#fff; padding:40px 20px; }
+header .wrap { max-width:760px; margin:0 auto; }
+header h1 { margin:0 0 6px; font-size:32px; letter-spacing:-0.02em; }
+header p { margin:0; color:#9AA4B2; }
+main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+h2 { font-size:20px; margin:28px 0 10px; }
+p, li { font-size:16px; color:#20262E; }
+ul { padding-left:20px; }
+.card { background:#fff; border:1px solid rgba(11,15,20,.10); border-radius:16px; padding:20px 22px; margin:16px 0; }
+a { color:#0a8f84; }
+footer { max-width:760px; margin:0 auto; padding:0 20px 48px; color:var(--text2); font-size:13px; }
+footer a { margin-right:16px; color:#0a8f84; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>Content Policy &amp; AI Safety</h1><p>PipTale · Effective December 30, 2026 · Policy version 2026.12.30</p></div></header>
+<main>
+<div class="card">
+  <strong>Zero tolerance for objectionable content.</strong> PipTale is a local tool for making promotional videos from your own screen recordings. It is not a social network: there are no accounts, no feed, and no way for other users to view your projects.
+</div>
+
+<h2>1. Content we never allow</h2>
+<ul>
+  <li>Sexual or sexually explicit content, nudity, or sexual services.</li>
+  <li>Sexualized or intimate edits of real people (nudifying, undressing, face swaps, deepfakes, or non-consensual intimate imagery).</li>
+  <li>Any sexual content involving minors or child sexual abuse material (CSAM). Suspected CSAM reports are prioritized and may be reported to authorities as required by law.</li>
+  <li>Graphic violence, gore, torture, or content promoting mass violence or terrorism.</li>
+  <li>Hate speech, harassment, bullying, threats, doxxing, blackmail, or self-harm content.</li>
+  <li>Illegal activity (drug trafficking, fraud, phishing, malware, human trafficking, etc.).</li>
+</ul>
+
+<h2>2. How content is filtered</h2>
+<ul>
+  <li><strong>Before generation (input filter):</strong> App name, one-line pitch, and feature facts are screened locally using normalization (case, diacritics, leetspeak, symbol substitution, single-letter spacing) plus keyword and contextual pattern matching. Blocked input is rejected with a clear message and is never sent to an AI provider.</li>
+  <li><strong>After generation (output filter):</strong> Every AI output (on-device AI, Cloud Director, or your own AI provider) has its hook, lines, call to action, caption, and hashtags screened before display, preview, or export. Flagged scripts are discarded and replaced with safe scripts.</li>
+  <li><strong>Templates:</strong> All hook, filler, and call-to-action templates ship inside the app binary and pass the same filter. No template is delivered remotely.</li>
+  <li><strong>Uploaded screen recordings:</strong> Before analysis, sampled video frames are checked with on-device OCR for blocked text, Vision image classification, and (when enabled on the device) Apple's Sensitive Content Analysis.</li>
+  <li><strong>No photo/face generation:</strong> The presenter is fixed to the bundled cartoon mascot Pip. PipTale does not upload photos to generate or edit human faces or bodies.</li>
+</ul>
+
+<h2>3. Reporting and blocking</h2>
+<p>Open <strong>Settings → Safety → Report content</strong> or tap the flag icon on any hook card. Choose a reason, add optional details, and optionally block the content on your device. You receive an in-app confirmation with a reference number.</p>
+<p>When you block content, it is hidden from your project and added to your device's block list, filtering out matching future generations. Manage or unblock items anytime in <strong>Settings → Safety → Blocked content</strong>.</p>
+
+<h2>4. Enforcement</h2>
+<ul>
+  <li>Objectionable prompts are blocked before generation and objectionable outputs are discarded.</li>
+  <li>Reported content is reviewed by our moderation team within 24 hours. Violating generated content or templates are removed from subsequent app releases and blocklists updated.</li>
+  <li>Users who abuse Cloud Director (for example repeated attempts to generate prohibited content) may have Cloud Director access suspended. Misuse of your own AI endpoint is governed by that provider's terms.</li>
+  <li>Because PipTale has no accounts and no public hosting, violations cannot be spread to other users through the app.</li>
+</ul>
+
+<h2>5. Testing and updates</h2>
+<p>Filters are tested before every release with adversarial prompt suites (obfuscated spellings, sexual, child-safety, violent, hateful, self-harm, and illegal categories) and benign control prompts to check false positives. Blocklists and tests are reviewed after any content report and updated with app releases.</p>
+
+<h2>6. Contact</h2>
+<p>Report content in the app or email <a href="mailto:iocompile67692@gmail.com">iocompile67692@gmail.com</a>.</p>
+</main>
+<footer>
+  <a href="index.html">Home</a><a href="support.html">Support</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a>
+  <p>© 2026 he zhou. All rights reserved.</p>
+</footer>
+</body>
+</html>
